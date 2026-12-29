@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.3](https://github.com/IamMrCupp/bench-parts/compare/v0.7.2...v0.7.3) (2026-12-29)
+
+
+### Documentation
+
+* add drawer labels, and the image is public ([74b0dcd](https://github.com/IamMrCupp/bench-parts/commit/74b0dcdb6182ad03bac2850eaa540bc1879e74b5))
+* add drawer labels, and the image is public ([2c40508](https://github.com/IamMrCupp/bench-parts/commit/2c405089b202ca6b8a9677632c41b5603d55e05d))
+
 ## [0.7.2](https://github.com/IamMrCupp/bench-parts/compare/v0.7.1...v0.7.2) (2026-12-03)
 
 
