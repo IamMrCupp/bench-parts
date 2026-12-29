@@ -93,11 +93,25 @@ See [bench-suite](https://github.com/IamMrCupp/bench-suite#on-a-mac).
 To build the app yourself: `uvx briefcase create macOS app && uvx briefcase build macOS app`
 (or `windows`). `scripts/make_icons.py` regenerates the icons.
 
+## Drawer labels
+
+`bench-parts-label` renders a part's label — a QR code to its page, plus the description and
+part number — and can hand it to a label printer. Run it on a machine near the printer, with the
+`label` extra installed (`'bench-parts[label] @ git+…'`) and `BENCH_PARTS_URL` and
+`BENCH_PARTS_API_TOKEN` set:
+
+```bash
+bench-parts-label 54 --out label.png        # just the image
+bench-parts-label 54 --print-cmd "niimprintx print -m b1 -i {png}"
+```
+
+54 is the part's id. `--print-cmd` takes any printer's command; `{png}` becomes the image.
+
 ## On a Linux box, as a service
 
 For a headless bench machine or a Pi: a `.deb` that runs bench-parts under systemd.
-CI builds it for `amd64` and `arm64` on every PR (`bench-parts-deb-amd64`,
-`bench-parts-deb-arm64`), for Ubuntu 26.04.
+It's built for Ubuntu 26.04, on `amd64` and `arm64`. Every PR builds the `amd64` one
+(`bench-parts-deb-amd64`); `arm64` is for releases and `full-ci` PRs.
 
 ```bash
 sudo apt install ./bench-parts_<version>_amd64.deb
