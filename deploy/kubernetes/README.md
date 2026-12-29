@@ -6,8 +6,8 @@ class, exposure and image version are yours to set in an overlay.
 
 ## Before you apply
 
-1. **Pull access.** The image is a private GHCR package. Create a pull secret in
-   your namespace and add it in your overlay (see the example below).
+1. **The image.** `ghcr.io/iammrcupp/bench-parts` is public, so no pull secret is needed.
+   Pin a release tag in your overlay rather than following `latest`.
 2. **The Secret.** Fill in `secret.example.yaml` and apply it by hand. The app
    won't start without `BENCH_PARTS_PASSWORD_HASH`.
 
@@ -22,13 +22,10 @@ resources:
   - https://github.com/IamMrCupp/bench-parts//deploy/kubernetes?ref=main
 images:
   - name: ghcr.io/iammrcupp/bench-parts
-    newTag: "0.3"                     # pin a release
+    newTag: "0.7"                     # pin a release
 patches:
   - target: {kind: Deployment, name: bench-parts}
     patch: |-
-      - op: add
-        path: /spec/template/spec/imagePullSecrets
-        value: [{name: ghcr-pull}]
       # The volume is NFS: use the NFS-safe SQLite settings.
       - op: replace
         path: /spec/template/spec/containers/0/env/1/value
